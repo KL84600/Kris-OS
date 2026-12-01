@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="KT OS — a lightweight browser-based desktop environment.">
+  <title>KT OS</title>
+  <link rel="stylesheet" href="style.css?v=2026-12-01.1">
+  <script defer src="script.js?v=2026-12-01.1"></script>
+</head>
+<body>
+  <div id="boot-screen" class="boot-screen" aria-label="KT OS is starting">
+    <div class="boot-mark"><span>KT</span><i></i></div>
+    <div class="boot-name">KT <b>OS</b></div>
+    <div class="boot-status" id="boot-status">INITIALIZING DESKTOP</div>
+    <div class="boot-track"><span></span></div>
+    <div class="boot-foot">BEYOND THE DESKTOP.</div>
+  </div>
+
+  <main id="desktop" class="desktop hidden">
+    <div class="desktop-shade"></div>
+    <header class="desktop-top">
+      <div class="top-brand"><span class="mini-mark">KT</span><span>KT OS</span></div>
+      <div class="top-center" id="desktop-label">WORKSPACE 01</div>
+      <div class="top-right"><span class="system-dot"></span><span id="top-time">--:--</span></div>
+    </header>
+
+    <section id="desktop-icons" class="desktop-icons" aria-label="Desktop applications">
+      <button class="desktop-icon" data-app="files"><span class="app-glyph folder-glyph">▰</span><span>File Manager</span></button>
+      <button class="desktop-icon" data-app="editor"><span class="app-glyph">▤</span><span>Text Editor</span></button>
+      <button class="desktop-icon" data-app="calculator"><span class="app-glyph">＋</span><span>Calculator</span></button>
+      <button class="desktop-icon" data-app="images"><span class="app-glyph">▧</span><span>Image Viewer</span></button>
+      <button class="desktop-icon" data-app="media"><span class="app-glyph">▶</span><span>Media Player</span></button>
+      <button class="desktop-icon" data-app="pdf"><span class="app-glyph">▥</span><span>PDF Reader</span></button>
+      <button class="desktop-icon" data-app="games"><span class="app-glyph">◈</span><span>Game Launcher</span></button>
+      <button class="desktop-icon" data-app="store"><span class="app-glyph">▦</span><span>App Store</span></button>
+      <button class="desktop-icon" data-app="terminal"><span class="app-glyph">&gt;_</span><span>Terminal</span></button>
+      <button class="desktop-icon" data-app="settings"><span class="app-glyph">⚙</span><span>Settings</span></button>
+    </section>
+
+    <section id="window-layer" class="window-layer" aria-label="Open applications"></section>
+
+    <aside id="notification-panel" class="side-panel notification-panel hidden">
+      <div class="panel-heading"><div><small>KT OS</small><h2>Notifications</h2></div><button class="icon-button" data-close-panel="notifications" aria-label="Close">×</button></div>
+      <div id="notification-list" class="notification-list"></div>
+      <button class="subtle-button" id="clear-notifications">Clear all notifications</button>
+    </aside>
+
+    <aside id="quick-panel" class="side-panel quick-panel hidden">
+      <div class="panel-heading"><div><small>SYSTEM CONTROLS</small><h2>Quick Settings</h2></div><button class="icon-button" data-close-panel="quick" aria-label="Close">×</button></div>
+      <div class="quick-grid">
+        <button class="quick-tile active" id="quick-theme"><b>◐</b><span>Dark theme</span></button>
+        <button class="quick-tile active" id="quick-focus"><b>◉</b><span>Focus mode</span></button>
+        <button class="quick-tile" id="quick-notify"><b>♢</b><span>Notifications</span></button>
+        <button class="quick-tile" id="quick-wallpaper"><b>▧</b><span>Wallpaper</span></button>
+      </div>
+      <label class="range-label">Brightness <input id="brightness-range" type="range" min="70" max="115" value="100"></label>
+      <label class="range-label">Interface scale <input id="scale-range" type="range" min="90" max="110" value="100"></label>
+      <div class="quick-foot">Some controls are visual interface settings and do not change Chromebook hardware.</div>
+    </aside>
+
+    <nav class="taskbar" aria-label="Taskbar">
+      <button class="task-start" id="start-button" aria-label="Open start menu"><span class="mini-mark">KT</span></button>
+      <div id="task-apps" class="task-apps"></div>
+      <div class="taskbar-spacer"></div>
+      <button class="task-tray" id="notifications-button" aria-label="Notifications"><span>♢</span><i id="notification-count"></i></button>
+      <button class="task-tray" id="quick-button" aria-label="Quick settings">⌁</button>
+      <button class="task-clock" id="clock-button"><b id="task-time">--:--</b><span id="task-date">---</span></button>
+    </nav>
+
+    <section id="start-menu" class="start-menu hidden">
+      <div class="start-search"><span>⌕</span><input id="app-search" placeholder="Search apps..." autocomplete="off"></div>
+      <div class="start-caption">PINNED APPLICATIONS</div>
+      <div class="start-app-grid" id="start-app-grid"></div>
+      <div class="start-bottom"><span>KT OS</span><button id="lock-button">Lock</button><button id="power-button">Restart</button></div>
+    </section>
+
+    <section id="workspace-switcher" class="workspace-switcher hidden">
+      <div class="workspace-head"><b>Workspaces</b><button id="add-workspace">＋ New</button></div>
+      <div id="workspace-list"></div>
+    </section>
+  </main>
+
+  <section id="lock-screen" class="lock-screen hidden">
+    <div class="lock-orb"></div>
+    <div class="lock-content"><div class="lock-logo">KT <b>OS</b></div><div id="lock-time" class="lock-time">--:--</div><div id="lock-date" class="lock-date">---</div><button id="unlock-button">Return to desktop <span>→</span></button></div>
+    <div class="lock-bottom">SESSION LOCKED · KT OS</div>
+  </section>
+
+  <input type="file" id="file-input" multiple hidden>
+  <input type="file" id="wallpaper-input" accept="image/*" hidden>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+</body>
+</html>
